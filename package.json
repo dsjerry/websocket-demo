@@ -1,0 +1,24 @@
+{
+  "name": "my-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "server": "pnpm --filter server dev",
+    "client": "pnpm --filter client dev",
+    "dev": "concurrently \"pnpm server\" \"pnpm client\"",
+    "build": "pnpm --filter server build && pnpm --filter client build",
+    "lint": "eslint .",
+    "test": "pnpm --filter server test && pnpm --filter client test"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "concurrently": "^8.2.0",
+    "eslint": "^8.45.0",
+    "typescript": "^5.1.6"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "pnpm@8.6.10"
+}
